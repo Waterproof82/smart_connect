@@ -60,7 +60,14 @@ export interface PageCopy {
   homeEmergencyKitKicker: string;
   homeEmergencyKitTitle: string;
   homeEmergencyKitDescription: string;
+  homeEmergencyKitExpiryTitle: string;
+  homeEmergencyKitExpiryDescription: string;
+  homeEmergencyKitFamilyTitle: string;
+  homeEmergencyKitFamilyDescription: string;
+  homeEmergencyKitPowerTitle: string;
+  homeEmergencyKitPowerDescription: string;
   homeEmergencyKitCollaboration: string;
+  homeEmergencyKitLogoAlt: string;
   homeEmergencyKitLink: string;
   tpvCardTitle: string;
   tpvCardDesc: string;
@@ -180,12 +187,22 @@ export const pageCopy: { es: PageCopy; en: PageCopy } = {
     nfcCardCta: "Ver tarjetas NFC Tap to Review",
     homeMoreTitle: "Más servicios para tu negocio",
     homeEmergencyKitKicker: "Colaboración local",
-    homeEmergencyKitTitle: "Kits de 72 horas para emergencias en Canarias",
+    homeEmergencyKitTitle: "Mochila inteligente de emergencia de 72 horas",
     homeEmergencyKitDescription:
-      "¿Qué necesitarías tener a mano si un apagón o un corte de agua se prolongara? Un kit de 72 horas te ayuda a reunir con antelación lo esencial para los primeros tres días de una emergencia.",
+      "Cuando se va la luz, tener un plan da tranquilidad. La mochila inteligente de Kit Emergencia Canarias reúne lo esencial para las primeras 72 horas de una emergencia y te ayuda a cuidar de los tuyos.",
+    homeEmergencyKitExpiryTitle: "Anticípate a las caducidades",
+    homeEmergencyKitExpiryDescription:
+      "Recibe avisos antes de que caduquen los productos del kit y sustitúyelos a tiempo.",
+    homeEmergencyKitFamilyTitle: "Localiza a tu familia",
+    homeEmergencyKitFamilyDescription:
+      "Consulta dónde están tus familiares cuando compartan su ubicación contigo.",
+    homeEmergencyKitPowerTitle: "Ten carga de reserva",
+    homeEmergencyKitPowerDescription:
+      "Cuenta con un respaldo de carga para tu móvil si se queda sin batería durante un apagón.",
     homeEmergencyKitCollaboration:
-      "Digitaliza Tenerife ha colaborado con Kit Emergencia Canarias apoyando el desarrollo del software inteligente para sus mochilas de emergencia de 72 horas.",
-    homeEmergencyKitLink: "Descubre las mochilas de 72 horas",
+      "Digitaliza Tenerife apoyó a Kit Emergencia Canarias en el desarrollo del software inteligente de la mochila.",
+    homeEmergencyKitLogoAlt: "Símbolo de Kit Emergencia Canarias",
+    homeEmergencyKitLink: "Descubre la mochila inteligente",
     tpvCardTitle: "TPV táctil para restaurantes",
     tpvCardDesc:
       "Cobro, comandero, cocina, reservas, stock y alérgenos en un solo sistema.",
@@ -317,12 +334,22 @@ export const pageCopy: { es: PageCopy; en: PageCopy } = {
     nfcCardCta: "See Tap to Review NFC cards",
     homeMoreTitle: "More services for your business",
     homeEmergencyKitKicker: "Local collaboration",
-    homeEmergencyKitTitle: "72-hour emergency kits for the Canary Islands",
+    homeEmergencyKitTitle: "Smart 72-hour emergency backpack",
     homeEmergencyKitDescription:
-      "What would you need on hand if a power cut or water outage dragged on? A 72-hour kit helps you gather the essentials ahead of the first three days of an emergency.",
+      "When the power goes out, having a plan brings peace of mind. The Kit Emergencia Canarias smart backpack brings together essentials for the first 72 hours of an emergency and helps you look after your family.",
+    homeEmergencyKitExpiryTitle: "Stay ahead of expiry dates",
+    homeEmergencyKitExpiryDescription:
+      "Get alerts before items in your kit expire so you can replace them in time.",
+    homeEmergencyKitFamilyTitle: "Find your family",
+    homeEmergencyKitFamilyDescription:
+      "See where your family members are when they share their location with you.",
+    homeEmergencyKitPowerTitle: "Keep backup power handy",
+    homeEmergencyKitPowerDescription:
+      "Have a way to top up your phone if its battery runs low during a power cut.",
     homeEmergencyKitCollaboration:
-      "Digitaliza Tenerife partnered with Kit Emergencia Canarias to support the development of smart software for its 72-hour emergency backpacks.",
-    homeEmergencyKitLink: "Explore the 72-hour backpacks",
+      "Digitaliza Tenerife supported Kit Emergencia Canarias in developing the backpack’s smart software.",
+    homeEmergencyKitLogoAlt: "Kit Emergencia Canarias symbol",
+    homeEmergencyKitLink: "Explore the smart backpack",
     tpvCardTitle: "Touch-screen POS for restaurants",
     tpvCardDesc:
       "Payments, mobile ordering, kitchen display, bookings, stock and allergens in one system.",

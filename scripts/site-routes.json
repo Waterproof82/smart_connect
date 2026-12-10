@@ -3,15 +3,17 @@
   "routes": [
     {
       "path": "/",
-      "lastmod": "2026-10-23",
+      "lastmod": "2026-12-10",
       "sources": [
         "src/App.tsx",
         "src/features/landing/presentation/components/Hero.tsx",
         "src/features/landing/presentation/components/CartaDigitalReviews.tsx",
         "src/features/landing/presentation/components/HomeFaqSection.tsx",
+        "src/features/landing/presentation/components/HomeEmergencyKitSection.tsx",
         "src/features/landing/presentation/components/HomeSolutionsSection.tsx",
         "src/features/landing/presentation/components/Contact.tsx",
         "src/shared/presentation/components/SeoSchema.tsx",
+        "src/shared/i18n/modules/page-copy.ts",
         "src/shared/i18n/modules/seo-landing.ts"
       ]
     },

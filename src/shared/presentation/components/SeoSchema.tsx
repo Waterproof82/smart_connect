@@ -1,6 +1,7 @@
 import React from "react";
 import { SolutionConfig } from "@shared/config/solutions";
 import { ORGANIZATION } from "@shared/config/organization";
+import { pageCopy } from "@shared/i18n/modules/page-copy";
 
 const ORG_URL = "https://digitalizatenerife.es";
 
@@ -111,6 +112,8 @@ export function buildHomeSchema(
 ): { "@context": string; "@graph": Record<string, unknown>[] } {
   const organization = organizationNode();
   const website = websiteNode();
+  const emergencyKit = pageCopy.es;
+  const emergencyKitSectionUrl = `${ORG_URL}/#mochila-inteligente-72-horas`;
 
   const webPage = {
     "@type": "WebPage",
@@ -124,6 +127,23 @@ export function buildHomeSchema(
     isPartOf: { "@id": WEBSITE_ID },
     author: { "@id": ORGANIZATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
+    hasPart: {
+      "@type": "WebPageElement",
+      "@id": emergencyKitSectionUrl,
+      url: emergencyKitSectionUrl,
+      name: emergencyKit.homeEmergencyKitTitle,
+      description: [
+        emergencyKit.homeEmergencyKitDescription,
+        emergencyKit.homeEmergencyKitExpiryDescription,
+        emergencyKit.homeEmergencyKitFamilyDescription,
+        emergencyKit.homeEmergencyKitPowerDescription,
+        emergencyKit.homeEmergencyKitCollaboration,
+      ].join(" "),
+      mentions: {
+        "@type": "Organization",
+        name: "Kit Emergencia Canarias",
+      },
+    },
   };
 
   const serviceUrl = (solution: SolutionConfig): string =>
