@@ -57,6 +57,11 @@ export interface PageCopy {
   nfcCardDesc: string;
   nfcCardCta: string;
   homeMoreTitle: string;
+  homeEmergencyKitKicker: string;
+  homeEmergencyKitTitle: string;
+  homeEmergencyKitDescription: string;
+  homeEmergencyKitCollaboration: string;
+  homeEmergencyKitLink: string;
   tpvCardTitle: string;
   tpvCardDesc: string;
   tpvCardCta: string;
@@ -174,6 +179,13 @@ export const pageCopy: { es: PageCopy; en: PageCopy } = {
       "Tus clientes acercan el móvil a la tarjeta y dejan su reseña en Google o te siguen en Instagram al instante.",
     nfcCardCta: "Ver tarjetas NFC Tap to Review",
     homeMoreTitle: "Más servicios para tu negocio",
+    homeEmergencyKitKicker: "Colaboración local",
+    homeEmergencyKitTitle: "Kits de 72 horas para emergencias en Canarias",
+    homeEmergencyKitDescription:
+      "¿Qué necesitarías tener a mano si un apagón o un corte de agua se prolongara? Un kit de 72 horas te ayuda a reunir con antelación lo esencial para los primeros tres días de una emergencia.",
+    homeEmergencyKitCollaboration:
+      "Digitaliza Tenerife ha colaborado con Kit Emergencia Canarias apoyando el desarrollo del software inteligente para sus mochilas de emergencia de 72 horas.",
+    homeEmergencyKitLink: "Descubre las mochilas de 72 horas",
     tpvCardTitle: "TPV táctil para restaurantes",
     tpvCardDesc:
       "Cobro, comandero, cocina, reservas, stock y alérgenos en un solo sistema.",
@@ -304,6 +316,13 @@ export const pageCopy: { es: PageCopy; en: PageCopy } = {
       "Customers tap their phone on the card and leave a Google review or follow you on Instagram instantly.",
     nfcCardCta: "See Tap to Review NFC cards",
     homeMoreTitle: "More services for your business",
+    homeEmergencyKitKicker: "Local collaboration",
+    homeEmergencyKitTitle: "72-hour emergency kits for the Canary Islands",
+    homeEmergencyKitDescription:
+      "What would you need on hand if a power cut or water outage dragged on? A 72-hour kit helps you gather the essentials ahead of the first three days of an emergency.",
+    homeEmergencyKitCollaboration:
+      "Digitaliza Tenerife partnered with Kit Emergencia Canarias to support the development of smart software for its 72-hour emergency backpacks.",
+    homeEmergencyKitLink: "Explore the 72-hour backpacks",
     tpvCardTitle: "Touch-screen POS for restaurants",
     tpvCardDesc:
       "Payments, mobile ordering, kitchen display, bookings, stock and allergens in one system.",
