@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Regression tests for all of the above in `tests/unit/seo/keywordAlignment.gsc.test.ts`.
 - **FAQ on `/tpv-restaurantes`** (3 entries, incl. "¿Qué es un TPV para hostelería?") with `FAQPage` JSON-LD, and a 7th entry on `/ia-chatbots-tenerife` ("chatbot inteligente con IA para empresas en Canarias").
 
+### Security
+
+- Updated the locked versions of `cross-spawn`, `dompurify` and `undici` to address high and critical npm advisories.
+
 ### Fixed
 
 - **Homepage and NFC gallery CI**: the homepage section owns its icons, and the gallery tests cover both new products alongside the four original exhibits.
