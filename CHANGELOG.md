@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **72-hour emergency kits**: the homepage introduces the collaboration with Kit Emergencia Canarias and links to the project in Spanish and English.
+
 - **Blog link in main navigation**: "Blog" now appears in the desktop navbar and the mobile menu drawer (previously only reachable from the footer).
 - **GA4 CTA events**: `cta_contact_click` (hero "Contactar" and header/mobile-menu "Contacto") and `cta_demo_click` (hero "Ver Demo"), via the new `trackCtaClick` in `analyticsEvents`. Parameters are only `page_path` and `cta_location` (`hero` | `header`).
 
@@ -54,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **FAQ on `/tpv-restaurantes`** (3 entries, incl. "¿Qué es un TPV para hostelería?") with `FAQPage` JSON-LD, and a 7th entry on `/ia-chatbots-tenerife` ("chatbot inteligente con IA para empresas en Canarias").
 
 ### Fixed
+
+- **Homepage and NFC gallery CI**: the homepage section owns its icons, and the gallery tests cover both new products alongside the four original exhibits.
 
 - **Legacy brand in markdown fallback** (`api/negotiate.mjs`): the 404 and error markdown bodies were titled "SmartConnect AI", the old brand, while every other surface says "Digitaliza Tenerife". They now use a single `BRAND` constant; tests assert the legacy name never appears. Audit finding F-17.
 - **Markdown negotiation returned truncated pages** (`api/negotiate.mjs`): `Accept: text/markdown` (and the WebMCP tool `get_page_content_markdown`) used the `root` extraction scope, whose lazy `#root` capture stopped at the first `</div><`. On production the home returned only its title and description (283 bytes) and `/carta-digital` ended in raw JSON-LD. It now uses the existing `main` scope (page body without inline JSON-LD or navigation; 4.9-15.9 KB per page). New regression test with a realistic nested fixture in `tests/unit/scripts/negotiateApi.test.ts`. Audit finding F-15.
