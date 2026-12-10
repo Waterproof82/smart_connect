@@ -28,6 +28,10 @@ Digitaliza Tenerife es una agencia de transformación digital especializada en r
   - [Carta digital para bares y cafeterías](https://digitalizatenerife.es/blog/carta-digital-bares-cafeterias)
 - [Contacto](https://digitalizatenerife.es/#contacto): formulario de contacto, en la portada.
 
+## Colaboraciones locales
+
+- [Mochila inteligente de emergencia de 72 horas](https://digitalizatenerife.es/#mochila-inteligente-72-horas): kit de Kit Emergencia Canarias para los tres primeros días de una emergencia. Incluye avisos de caducidad, ubicación familiar compartida y respaldo de carga para el móvil. Digitaliza Tenerife apoyó el desarrollo del software de la mochila.
+
 ## Legal
 
 - [Aviso legal](https://digitalizatenerife.es/legal/aviso)
