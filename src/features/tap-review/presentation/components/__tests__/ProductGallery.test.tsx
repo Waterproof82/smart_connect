@@ -30,14 +30,20 @@ describe("ProductGallery", () => {
 // a -128w.webp thumbnail was generated for each; alt text and the declared
 // width/height attributes must be exactly as before the asset swap.
 describe("ProductGallery NFC asset swap (design.md D9, S9)", () => {
+  const addedProductImages = [
+    "/assets/nfc/greviews-stick-removebg-preview.webp",
+    "/assets/nfc/tik-removebg-preview.webp",
+  ];
+
   it("main display images use the descriptive byte-copied filenames, not the supplier SKU names", () => {
     const { container } = renderWithLanguage();
     const mainImgs = Array.from(
       container.querySelectorAll(".aspect-square img"),
     ) as HTMLImageElement[];
-    expect(mainImgs).toHaveLength(4);
-    for (const img of mainImgs) {
-      const src = img.getAttribute("src") ?? "";
+    const sources = mainImgs.map((img) => img.getAttribute("src") ?? "");
+    expect(sources).toHaveLength(6);
+    expect(sources).toEqual(expect.arrayContaining(addedProductImages));
+    for (const src of sources.filter((src) => !addedProductImages.includes(src))) {
       expect(src).toMatch(/^\/assets\/nfc\/nfc-[a-z0-9-]+\.avif$/);
       expect(src).not.toMatch(/\/assets\/nfc\/S[a-f0-9]{30,}/);
     }
@@ -52,9 +58,10 @@ describe("ProductGallery NFC asset swap (design.md D9, S9)", () => {
     const thumbImgs = Array.from(
       container.querySelectorAll("button img"),
     ) as HTMLImageElement[];
-    expect(thumbImgs).toHaveLength(4);
-    for (const img of thumbImgs) {
-      const src = img.getAttribute("src") ?? "";
+    const sources = thumbImgs.map((img) => img.getAttribute("src") ?? "");
+    expect(sources).toHaveLength(6);
+    expect(sources).toEqual(expect.arrayContaining(addedProductImages));
+    for (const src of sources.filter((src) => !addedProductImages.includes(src))) {
       expect(src).toMatch(/^\/assets\/nfc\/nfc-[a-z0-9-]+-128w\.webp$/);
     }
   });

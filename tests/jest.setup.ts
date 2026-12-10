@@ -1,6 +1,6 @@
 // Load environment variables from .env.local for integration/E2E tests
 import * as dotenv from "dotenv";
-dotenv.config({ path: ".env.local" }); // Load environment variables
+dotenv.config({ path: ".env.local", quiet: true });
 
 // Set VITE_ prefixed versions for consistency with Vite env (if not already set)
 if (!process.env.VITE_SUPABASE_URL && process.env.SUPABASE_URL) {
