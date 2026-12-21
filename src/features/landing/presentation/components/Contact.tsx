@@ -12,7 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { getAppSettings, AppSettings } from "@shared/services/settingsService";
-import { formatAddressLine } from "@shared/config/organization";
+import { ORGANIZATION, formatAddressLine } from "@shared/config/organization";
 import { useWhatsappPhone } from "@shared/hooks";
 import { buildTelHref } from "@shared/utils/telLink";
 import { createLandingContainer } from "../LandingContainer";
@@ -128,7 +128,6 @@ const socialLinks = [
 const Contact: React.FC = () => {
   const { t } = useLanguage();
   const [settings, setSettings] = useState<AppSettings | null>(null);
-  const [settingsError, setSettingsError] = useState(false);
   const [isLoadingSettings, setIsLoadingSettings] = useState(true);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
@@ -144,6 +143,7 @@ const Contact: React.FC = () => {
   // Single source for the address fallback, reused for both the display
   // value and the maps link below — see src/shared/config/organization.ts.
   const fallbackAddress = formatAddressLine("es");
+  const contactEmail = settings?.contactEmail || ORGANIZATION.email;
 
   useEffect(() => {
     return () => {
@@ -159,12 +159,12 @@ const Contact: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    // getAppSettings() never rejects (it resolves to empty defaults); the
+    // ORGANIZATION fallbacks below cover a paused or unreachable Supabase.
     const fetchSettings = async () => {
       try {
         const data = await getAppSettings();
         setSettings(data);
-      } catch {
-        setSettingsError(true);
       } finally {
         setIsLoadingSettings(false);
       }
@@ -351,16 +351,12 @@ const Contact: React.FC = () => {
                 id: "email",
                 icon: <Mail className="w-6 h-6" />,
                 title: t.contactEmailTitle,
-                // Empty until settings load: no "Cargando..." text in the
-                // prerendered HTML (it was indexed as a heading).
-                value:
-                  settings?.contactEmail ||
-                  (settingsError ? t.contactEmailError : ""),
+                // ORGANIZATION email until settings load (and when they come
+                // back empty), so the prerendered HTML is never blank.
+                value: contactEmail,
                 desc: t.contactEmailDesc,
                 color: "text-[var(--color-icon-blue)]",
-                href: settings?.contactEmail
-                  ? `mailto:${settings.contactEmail}`
-                  : undefined,
+                href: `mailto:${contactEmail}`,
               },
               {
                 id: "whatsapp",
