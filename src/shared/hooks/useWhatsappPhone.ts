@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ORGANIZATION } from "@shared/config/organization";
 import {
   getAppSettings,
   resetAppSettingsCache,
@@ -24,22 +25,29 @@ export function resetWhatsappPhoneCache(): void {
   resetAppSettingsCache();
 }
 
+const DEFAULT_WHATSAPP_PHONE = sanitizeWhatsappPhone(ORGANIZATION.telephone);
+
 /**
- * Fetches the WhatsApp contact phone (wraps the canonical
- * `getAppSettings()` service, which dedupes concurrent calls on its own)
- * and returns it pre-sanitized for `wa.me` links.
+ * Returns the WhatsApp contact phone, pre-sanitized for `wa.me` links.
+ *
+ * Starts from the NAP phone in `ORGANIZATION` so every WhatsApp CTA (and
+ * the SSR markup) works even when Supabase is unreachable or paused; the
+ * `app_settings` value from `getAppSettings()` (which dedupes concurrent
+ * calls on its own) only overrides it when it is non-empty.
  *
  * Safe to call from every section that needs it (PageShell, WhatsAppCta,
  * Contact, ExpertAssistantWithRAG) — the whole page performs at most one
  * settings read no matter how many consumers mount.
  */
 export function useWhatsappPhone(): string {
-  const [whatsappPhone, setWhatsappPhone] = useState<string>("");
+  const [whatsappPhone, setWhatsappPhone] = useState<string>(
+    DEFAULT_WHATSAPP_PHONE,
+  );
 
   useEffect(() => {
     let cancelled = false;
 
-    // Failures resolve to "" — WhatsApp CTAs fall back to /#contacto.
+    // Failures or an empty phone keep the ORGANIZATION default.
     getAppSettings()
       .then((settings) => sanitizeWhatsappPhone(settings.whatsappPhone ?? ""))
       .catch(() => "")

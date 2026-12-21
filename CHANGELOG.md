@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Image rights metadata for NFC photos**: the 12 owner-verified NFC images now carry XMP rights fields (creator, credit, `© 2026 Digitaliza Tenerife`, licence URL `/legal/aviso`). The fields were written with exiftool, so the pixels are byte-identical. The NFC page also declares those photos as `ImageObject` (`creator`, `copyrightHolder`, `creditText`, `copyrightNotice`, `license`) through the new `ImageRightsSchema`, which makes them eligible for Google Images' "Licensable" badge.
 
+### Fixed
+
+- **WhatsApp CTAs no longer depend on Supabase**: `useWhatsappPhone` now starts from `ORGANIZATION.telephone` (`+34 601 39 64 19`), and `app_settings.whatsapp_phone` only overrides it when it is non-empty. While the Supabase project was paused, every WhatsApp button fell back to `/#contacto` and the floating "Contactar" button next to the chatbot was hidden. Both now always open `wa.me`, also in the prerendered HTML.
+- **Contact email card no longer blank without Supabase**: it falls back to `ORGANIZATION.email` (`info@digitalizatenerife.es`) with a `mailto:` link. The unreachable "No disponible" branch and its `contactEmailError` i18n key are removed (`getAppSettings()` never rejects).
+
 ### Changed
 
 - **Smart 72-hour emergency backpack**: the Kit Emergencia Canarias collaboration on the homepage now explains expiry alerts, shared family location and backup charging in Spanish and English, displays the official KEC symbol and is discoverable in the homepage JSON-LD and `llms.txt`.

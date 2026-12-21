@@ -81,7 +81,6 @@ interface Translation extends TpvModuleTranslations {
   contactEmailTitle: string;
   contactEmailDesc: string;
   contactEmailLoading: string;
-  contactEmailError: string;
   contactWhatsappTitle: string;
   contactWhatsappDesc: string;
   contactLocationTitle: string;
@@ -566,7 +565,6 @@ const translations: Record<Language, Translation> = {
     contactEmailTitle: "Email Directo",
     contactEmailDesc: "Respondemos en menos de 2 horas",
     contactEmailLoading: "Cargando...",
-    contactEmailError: "No disponible",
     contactWhatsappTitle: "WhatsApp Business",
     contactWhatsappDesc: "Soporte técnico inmediato",
     contactLocationTitle: "Nuestras Oficinas",
@@ -1153,7 +1151,6 @@ const translations: Record<Language, Translation> = {
     contactEmailTitle: "Direct Email",
     contactEmailDesc: "We respond in under 2 hours",
     contactEmailLoading: "Loading...",
-    contactEmailError: "Not available",
     contactWhatsappTitle: "WhatsApp Business",
     contactWhatsappDesc: "Immediate technical support",
     contactLocationTitle: "Our Offices",

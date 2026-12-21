@@ -30,16 +30,15 @@ describe("CTASection (tap-review)", () => {
     expect(() => renderWithLanguage()).not.toThrow();
   });
 
-  it("renders the shared WhatsApp CTA (btn-wa) with the absolute form fallback", () => {
+  it("renders the shared WhatsApp CTA (btn-wa) as a wa.me link with the ORGANIZATION phone", () => {
     renderWithLanguage();
     const link = screen.getByRole("link", { name: /Contactar ahora/i });
     expect(link).toHaveClass("btn-wa");
     expect(link).not.toHaveClass("btn-primary-inverse");
-    expect(link).toHaveAttribute(
-      "href",
-      "/#contacto?servicio=Tarjetas%20NFC",
+    expect(link.getAttribute("href")).toMatch(
+      /^https:\/\/wa\.me\/34601396419\?text=/,
     );
-    expect(link).not.toHaveAttribute("target");
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   it("does not carry stale conflicting utility classes", () => {

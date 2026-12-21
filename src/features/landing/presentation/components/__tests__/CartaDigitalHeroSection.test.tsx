@@ -27,7 +27,7 @@ describe("CartaDigitalHeroSection", () => {
     const { container } = renderWithLanguage();
     const link = screen.getByRole("link", { name: /WhatsApp/i });
     expect(link).toHaveClass("btn-wa");
-    expect(link.getAttribute("href")).toMatch(/^\/#contacto\?servicio=Carta%20Digital/);
+    expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/34601396419\?text=/);
     expect(container.querySelectorAll(".btn-primary, .btn-wa")).toHaveLength(1);
   });
 

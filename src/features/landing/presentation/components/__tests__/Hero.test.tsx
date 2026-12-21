@@ -21,11 +21,11 @@ describe("Hero", () => {
     expect(h1.className).not.toMatch(/reveal-/);
   });
 
-  it("renders the primary CTA as the shared WhatsApp link (crawlable, absolute fallback)", () => {
+  it("renders the primary CTA as the shared WhatsApp link (crawlable, ORGANIZATION phone)", () => {
     renderWithLanguage();
     const link = screen.getByRole("link", { name: /Contactar/i });
     expect(link).toHaveClass("btn-wa");
-    expect(link.getAttribute("href")).toMatch(/^\/#contacto/);
+    expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/34601396419/);
   });
 
   it("renders the secondary CTA as a crawlable link to the solutions anchor", () => {

@@ -37,8 +37,8 @@ describe("TapReviewSection", () => {
     renderWithLanguage();
     const [link] = screen.getAllByRole("link", { name: /Contactar ahora/i });
     expect(link).toHaveClass("btn-wa");
-    // SSR / no-phone fallback must be the absolute form anchor.
-    expect(link.getAttribute("href")).toMatch(/^\/#contacto\?servicio=/);
+    // The ORGANIZATION phone makes it a real WhatsApp link, even in SSR.
+    expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/34601396419\?text=/);
   });
 
   it("renders the secondary CTA link with btn-ghost", () => {

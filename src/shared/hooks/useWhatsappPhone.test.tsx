@@ -32,40 +32,55 @@ describe("useWhatsappPhone", () => {
     vi.restoreAllMocks();
   });
 
-  it("returns an empty string before settings resolve", () => {
+  it("returns the ORGANIZATION phone before settings resolve (SSR-safe, no Supabase dependency)", () => {
     vi.spyOn(settingsService, "getAppSettings").mockReturnValue(
       new Promise(() => {}),
     );
 
     const { result } = renderHook(() => useWhatsappPhone());
 
-    expect(result.current).toBe("");
+    expect(result.current).toBe("+34601396419");
   });
 
-  it("resolves to the sanitized phone from settingsService.getAppSettings()", async () => {
+  it("overrides the default with the sanitized phone from settingsService.getAppSettings()", async () => {
     vi.spyOn(settingsService, "getAppSettings").mockResolvedValue({
       contactEmail: "",
-      whatsappPhone: "+34 601 39 64 19",
+      whatsappPhone: "+34 600 00 00 00",
       physicalAddress: "",
     });
 
     const { result } = renderHook(() => useWhatsappPhone());
 
-    await waitFor(() => expect(result.current).toBe("+34601396419"));
+    await waitFor(() => expect(result.current).toBe("+34600000000"));
   });
 
-  it("falls back to an empty string when getAppSettings() rejects", async () => {
+  it("keeps the ORGANIZATION phone when settings return an empty phone", async () => {
+    vi.spyOn(settingsService, "getAppSettings").mockResolvedValue({
+      contactEmail: "",
+      whatsappPhone: "",
+      physicalAddress: "",
+    });
+
+    const { result } = renderHook(() => useWhatsappPhone());
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(result.current).toBe("+34601396419");
+  });
+
+  it("keeps the ORGANIZATION phone when getAppSettings() rejects", async () => {
     vi.spyOn(settingsService, "getAppSettings").mockRejectedValue(
       new Error("offline"),
     );
 
     const { result } = renderHook(() => useWhatsappPhone());
 
-    // Give the rejected promise a tick to settle; state should stay "".
+    // Give the rejected promise a tick to settle; state keeps the default.
     await act(async () => {
       await Promise.resolve();
     });
-    expect(result.current).toBe("");
+    expect(result.current).toBe("+34601396419");
   });
 
   it("has no hook-level cache — N mounted consumers call getAppSettings() N times (dedup now lives in settingsService, not here)", async () => {

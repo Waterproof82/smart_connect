@@ -1,7 +1,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LanguageProvider } from "@shared/context/LanguageContext";
-import { formatAddressLine } from "@shared/config/organization";
+import { ORGANIZATION, formatAddressLine } from "@shared/config/organization";
+import { getAppSettings } from "@shared/services/settingsService";
 import Contact from "../Contact";
 
 // jsdom has no IntersectionObserver; Contact.tsx uses it via
@@ -67,6 +68,29 @@ describe("Contact", () => {
     renderWithLanguage();
     expect(screen.getByText(formatAddressLine("es"))).toBeInTheDocument();
     expect(screen.queryByText("Santa Cruz de Tenerife, España")).not.toBeInTheDocument();
+  });
+
+  it("shows the ORGANIZATION email as a mailto link before settings load", () => {
+    renderWithLanguage();
+    const link = screen.getByRole("link", { name: new RegExp(ORGANIZATION.email) });
+    expect(link).toHaveAttribute("href", `mailto:${ORGANIZATION.email}`);
+  });
+
+  it("keeps the ORGANIZATION email when settings come back empty (Supabase unreachable)", async () => {
+    const original = vi.mocked(getAppSettings).getMockImplementation();
+    vi.mocked(getAppSettings).mockResolvedValue({
+      contactEmail: "",
+      whatsappPhone: "",
+      physicalAddress: "",
+    });
+    try {
+      renderWithLanguage();
+      await waitFor(() => expect(getAppSettings).toHaveBeenCalled());
+      const link = await screen.findByRole("link", { name: new RegExp(ORGANIZATION.email) });
+      expect(link).toHaveAttribute("href", `mailto:${ORGANIZATION.email}`);
+    } finally {
+      if (original) vi.mocked(getAppSettings).mockImplementation(original);
+    }
   });
 
   it("submit button uses the static btn-primary w-full className (no runtime branch)", async () => {
