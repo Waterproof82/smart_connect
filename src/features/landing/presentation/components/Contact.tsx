@@ -15,6 +15,7 @@ import { getAppSettings, AppSettings } from "@shared/services/settingsService";
 import { ORGANIZATION, formatAddressLine } from "@shared/config/organization";
 import { useWhatsappPhone } from "@shared/hooks";
 import { buildTelHref } from "@shared/utils/telLink";
+import { buildWhatsappLink } from "@shared/utils/whatsappLink";
 import { createLandingContainer } from "../LandingContainer";
 import { LeadEntity, LeadSubmissionMeta } from "../../domain/entities";
 import { sanitizeInput, isValidEmail } from "@shared/utils/sanitizer";
@@ -43,6 +44,20 @@ const SERVICE_OPTIONS: Array<{ value: string; labelKey: keyof Translation }> = [
   })),
   { value: "Consultoría IA", labelKey: "serviceConsultoria" as const },
 ];
+
+// Plain-text copy of a lead the form could not deliver (notify-lead failed:
+// Supabase paused, network down...). Reused as the WhatsApp text and the
+// mailto body so the visitor sends the same lead in one click.
+const buildLeadFallbackText = (data: ContactFormData, t: Translation) =>
+  [
+    t.contactFallbackIntro,
+    "",
+    `${t.contactFormName}: ${data.name}`,
+    `${t.contactFormCompany}: ${data.company}`,
+    `${t.contactFormEmail}: ${data.email}`,
+    `${t.contactFormService}: ${data.service}`,
+    `${t.contactFormMessage}: ${data.message}`,
+  ].join("\n");
 
 const fieldClasses =
   "w-full border rounded-[var(--radius-input)] py-3 sm:py-4 px-4 sm:px-6 outline-none transition-colors text-sm text-default bg-[var(--color-surface)] border-[var(--color-border)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--focus-ring)] min-h-[44px]";
@@ -132,6 +147,10 @@ const Contact: React.FC = () => {
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+  // Set only when delivery itself failed — drives the WhatsApp/email
+  // fallback links. Rate-limit and invalid-email errors leave it null.
+  const [undeliveredLead, setUndeliveredLead] =
+    useState<ContactFormData | null>(null);
   const successTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   // Anti-bot (sdd/notify-lead-antibot, D8/D10): honeypot value is read
   // uncontrolled at submit time (never registered in the zod schema), and
@@ -252,6 +271,7 @@ const Contact: React.FC = () => {
     }
 
     setSubmitStatus("idle");
+    setUndeliveredLead(null);
     try {
       const sanitizedData = {
         name: sanitizeInput(data.name, "contact_name", 100),
@@ -292,20 +312,31 @@ const Contact: React.FC = () => {
           setSubmitStatus("idle");
         }, 3000);
       } else {
-        setSubmitStatus("error");
-        successTimeoutRef.current = globalThis.setTimeout(
-          () => setSubmitStatus("idle"),
-          3000,
-        );
+        failDelivery(data);
       }
     } catch {
-      setSubmitStatus("error");
-      successTimeoutRef.current = globalThis.setTimeout(
-        () => setSubmitStatus("idle"),
-        3000,
-      );
+      failDelivery(data);
     }
   };
+
+  // No auto-dismiss: the banner carries the only way left to reach us, and
+  // the typed data stays in the form (reset() runs on success only).
+  const failDelivery = (data: ContactFormData) => {
+    setUndeliveredLead(data);
+    setSubmitStatus("error");
+  };
+
+  const fallbackText = undeliveredLead
+    ? buildLeadFallbackText(undeliveredLead, t)
+    : "";
+  const fallbackWhatsapp = buildWhatsappLink(whatsappPhone, {
+    message: fallbackText,
+  });
+  const fallbackMailto = undeliveredLead
+    ? `mailto:${contactEmail}?subject=${encodeURIComponent(
+        `${t.contactFallbackSubject}: ${undeliveredLead.service}`,
+      )}&body=${encodeURIComponent(fallbackText)}`
+    : "";
 
   useEffect(() => {
     const updateServiceFromHash = () => {
@@ -654,9 +685,36 @@ const Contact: React.FC = () => {
                     className="flex items-center gap-3 bg-[var(--color-error-bg)] border border-[var(--color-error-border)] rounded-[var(--radius-card)] py-4 px-6"
                   >
                     <AlertCircle className="w-5 h-5 text-[var(--color-error-text)] shrink-0" />
-                    <p className="text-sm text-[var(--color-error-text)]">
-                      {t.contactError}
-                    </p>
+                    {undeliveredLead ? (
+                      <div className="space-y-3">
+                        <p className="text-sm text-[var(--color-error-text)]">
+                          {t.contactDeliveryError}
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                          <a
+                            href={fallbackWhatsapp.href}
+                            target={fallbackWhatsapp.external ? "_blank" : undefined}
+                            rel={
+                              fallbackWhatsapp.external
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            className="btn-secondary"
+                          >
+                            <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                            {t.contactFallbackWhatsapp}
+                          </a>
+                          <a href={fallbackMailto} className="btn-secondary">
+                            <Mail className="w-4 h-4" aria-hidden="true" />
+                            {t.contactFallbackEmail}
+                          </a>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-sm text-[var(--color-error-text)]">
+                        {t.contactError}
+                      </p>
+                    )}
                   </div>
                 )}
 

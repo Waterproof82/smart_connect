@@ -94,6 +94,11 @@ interface Translation extends TpvModuleTranslations {
   contactFormSending: string;
   contactSuccess: string;
   contactError: string;
+  contactDeliveryError: string;
+  contactFallbackWhatsapp: string;
+  contactFallbackEmail: string;
+  contactFallbackSubject: string;
+  contactFallbackIntro: string;
   contactPlaceholderName: string;
   contactPlaceholderCompany: string;
   contactPlaceholderEmail: string;
@@ -579,6 +584,12 @@ const translations: Record<Language, Translation> = {
     contactSuccess: "¡Mensaje enviado! Te contactaremos en menos de 2 horas.",
     contactError:
       "No se pudo enviar. Intenta de nuevo o contáctanos por otro medio.",
+    contactDeliveryError:
+      "No pudimos enviar tu mensaje. Mándalo en un clic por WhatsApp o email: ya va rellenado.",
+    contactFallbackWhatsapp: "Enviar por WhatsApp",
+    contactFallbackEmail: "Enviar por email",
+    contactFallbackSubject: "Consulta desde la web",
+    contactFallbackIntro: "Hola, os escribo desde el formulario de la web:",
     contactPlaceholderName: "Ej. Juan Pérez",
     contactPlaceholderCompany: "Ej. Restaurante L'Escale",
     contactPlaceholderEmail: "juan@empresa.com",
@@ -1165,6 +1176,12 @@ const translations: Record<Language, Translation> = {
     contactSuccess: "Message sent! We will contact you in under 2 hours.",
     contactError:
       "Could not send. Please try again or contact us through another method.",
+    contactDeliveryError:
+      "We could not send your message. Send it in one click via WhatsApp or email: it is already filled in.",
+    contactFallbackWhatsapp: "Send via WhatsApp",
+    contactFallbackEmail: "Send via email",
+    contactFallbackSubject: "Enquiry from the website",
+    contactFallbackIntro: "Hi, I am writing from the website form:",
     contactPlaceholderName: "e.g. John Smith",
     contactPlaceholderCompany: "e.g. The Restaurant",
     contactPlaceholderEmail: "john@company.com",
