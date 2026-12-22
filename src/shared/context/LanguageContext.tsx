@@ -96,8 +96,6 @@ interface Translation extends TpvModuleTranslations {
   contactError: string;
   contactDeliveryError: string;
   contactFallbackWhatsapp: string;
-  contactFallbackEmail: string;
-  contactFallbackSubject: string;
   contactFallbackIntro: string;
   contactPlaceholderName: string;
   contactPlaceholderCompany: string;
@@ -585,10 +583,8 @@ const translations: Record<Language, Translation> = {
     contactError:
       "No se pudo enviar. Intenta de nuevo o contáctanos por otro medio.",
     contactDeliveryError:
-      "No pudimos enviar tu mensaje. Mándalo en un clic por WhatsApp o email: ya va rellenado.",
+      "No pudimos enviar tu mensaje. Mándalo en un clic por WhatsApp: ya va rellenado.",
     contactFallbackWhatsapp: "Enviar por WhatsApp",
-    contactFallbackEmail: "Enviar por email",
-    contactFallbackSubject: "Consulta desde la web",
     contactFallbackIntro: "Hola, os escribo desde el formulario de la web:",
     contactPlaceholderName: "Ej. Juan Pérez",
     contactPlaceholderCompany: "Ej. Restaurante L'Escale",
@@ -1177,10 +1173,8 @@ const translations: Record<Language, Translation> = {
     contactError:
       "Could not send. Please try again or contact us through another method.",
     contactDeliveryError:
-      "We could not send your message. Send it in one click via WhatsApp or email: it is already filled in.",
+      "We could not send your message. Send it in one click via WhatsApp: it is already filled in.",
     contactFallbackWhatsapp: "Send via WhatsApp",
-    contactFallbackEmail: "Send via email",
-    contactFallbackSubject: "Enquiry from the website",
     contactFallbackIntro: "Hi, I am writing from the website form:",
     contactPlaceholderName: "e.g. John Smith",
     contactPlaceholderCompany: "e.g. The Restaurant",

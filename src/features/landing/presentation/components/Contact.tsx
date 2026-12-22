@@ -46,8 +46,8 @@ const SERVICE_OPTIONS: Array<{ value: string; labelKey: keyof Translation }> = [
 ];
 
 // Plain-text copy of a lead the form could not deliver (notify-lead failed:
-// Supabase paused, network down...). Reused as the WhatsApp text and the
-// mailto body so the visitor sends the same lead in one click.
+// Supabase paused, network down...). Sent as the pre-filled WhatsApp text
+// so the visitor sends the same lead in one click.
 const buildLeadFallbackText = (data: ContactFormData, t: Translation) =>
   [
     t.contactFallbackIntro,
@@ -147,8 +147,8 @@ const Contact: React.FC = () => {
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
-  // Set only when delivery itself failed — drives the WhatsApp/email
-  // fallback links. Rate-limit and invalid-email errors leave it null.
+  // Set only when delivery itself failed — drives the WhatsApp fallback
+  // link. Rate-limit and invalid-email errors leave it null.
   const [undeliveredLead, setUndeliveredLead] =
     useState<ContactFormData | null>(null);
   const successTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -332,11 +332,6 @@ const Contact: React.FC = () => {
   const fallbackWhatsapp = buildWhatsappLink(whatsappPhone, {
     message: fallbackText,
   });
-  const fallbackMailto = undeliveredLead
-    ? `mailto:${contactEmail}?subject=${encodeURIComponent(
-        `${t.contactFallbackSubject}: ${undeliveredLead.service}`,
-      )}&body=${encodeURIComponent(fallbackText)}`
-    : "";
 
   useEffect(() => {
     const updateServiceFromHash = () => {
@@ -690,25 +685,19 @@ const Contact: React.FC = () => {
                         <p className="text-sm text-[var(--color-error-text)]">
                           {t.contactDeliveryError}
                         </p>
-                        <div className="flex flex-wrap gap-3">
-                          <a
-                            href={fallbackWhatsapp.href}
-                            target={fallbackWhatsapp.external ? "_blank" : undefined}
-                            rel={
-                              fallbackWhatsapp.external
-                                ? "noopener noreferrer"
-                                : undefined
-                            }
-                            className="btn-secondary"
-                          >
-                            <MessageSquare className="w-4 h-4" aria-hidden="true" />
-                            {t.contactFallbackWhatsapp}
-                          </a>
-                          <a href={fallbackMailto} className="btn-secondary">
-                            <Mail className="w-4 h-4" aria-hidden="true" />
-                            {t.contactFallbackEmail}
-                          </a>
-                        </div>
+                        <a
+                          href={fallbackWhatsapp.href}
+                          target={fallbackWhatsapp.external ? "_blank" : undefined}
+                          rel={
+                            fallbackWhatsapp.external
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          className="btn-secondary"
+                        >
+                          <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                          {t.contactFallbackWhatsapp}
+                        </a>
                       </div>
                     ) : (
                       <p className="text-sm text-[var(--color-error-text)]">

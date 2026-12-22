@@ -22,3 +22,7 @@ The Supabase project `tysjedvujvsmrzzrmesr` is paused (Free plan), so the `notif
 - Mutation check: putting the 3-second auto-dismiss back makes the persistence test fail.
 - `tsc --noEmit` and eslint on the changed files: clean.
 - Vitest: 52 files, 283 tests passed. Jest: only `chatbotFlow` and `documents-rls` fail, as before, because they need a live Supabase.
+
+## Follow-up — email link removed
+
+The owner tested the fallback in production, confirmed the WhatsApp link opens with the lead pre-filled, and asked to remove the email option. The `mailto:` link and the `contactFallbackEmail` / `contactFallbackSubject` keys were removed, and the banner copy now mentions WhatsApp only. The test now checks that the alert contains exactly one link, the `wa.me` one.
