@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LanguageProvider } from "@shared/context/LanguageContext";
 import { ORGANIZATION, formatAddressLine } from "@shared/config/organization";
@@ -48,10 +48,13 @@ const renderWithLanguage = () => {
   );
 };
 
-const fillRequiredFields = async (user: ReturnType<typeof userEvent.setup>) => {
+const fillRequiredFields = async (
+  user: ReturnType<typeof userEvent.setup>,
+  email = "ana@acme.es",
+) => {
   await user.type(screen.getByLabelText(/Nombre Completo/i), "Ana García");
   await user.type(screen.getByLabelText(/Empresa/i), "Acme SL");
-  await user.type(screen.getByLabelText(/Correo Electrónico/i), "ana@acme.es");
+  await user.type(screen.getByLabelText(/Correo Electrónico/i), email);
   await user.selectOptions(
     screen.getByLabelText(/Servicio de Interés/i),
     "Carta Digital Premium",
@@ -236,6 +239,79 @@ describe("Contact", () => {
       expect(meta.elapsedMs).toBe(0);
 
       nowSpy.mockRestore();
+    });
+  });
+
+  // Supabase paused/unreachable (2026-12-21): notify-lead fails, so the
+  // error must hand the visitor a one-click way to send the same lead.
+  describe("delivery failure fallback", () => {
+    const submitFilledForm = async (
+      user: ReturnType<typeof userEvent.setup>,
+      email: string,
+    ) => {
+      renderWithLanguage();
+      await fillRequiredFields(user, email);
+      const button = await screen.findByRole("button", {
+        name: /Enviar Mensaje/i,
+      });
+      await waitFor(() => expect(button).not.toBeDisabled());
+      await user.click(button);
+      return screen.findByRole("alert", {}, { timeout: 3000 });
+    };
+
+    afterEach(() => {
+      mockExecute.mockReset();
+      mockExecute.mockResolvedValue({ success: true });
+      vi.useRealTimers();
+    });
+
+    it("offers a pre-filled WhatsApp link when notify-lead reports failure", async () => {
+      mockExecute.mockResolvedValue({ success: false });
+      const user = userEvent.setup();
+
+      const alert = await submitFilledForm(user, "wa@acme.es");
+
+      const link = await within(alert).findByRole("link", {
+        name: /WhatsApp/i,
+      });
+      const href = link.getAttribute("href") ?? "";
+      expect(href.startsWith("https://wa.me/34600000000?text=")).toBe(true);
+      const text = decodeURIComponent(href.split("?text=")[1]);
+      expect(text).toContain("Ana García");
+      expect(text).toContain("Acme SL");
+      expect(text).toContain("wa@acme.es");
+      expect(text).toContain("Carta Digital Premium");
+      expect(text).toContain("Quiero más info");
+      expect(link).toHaveAttribute("target", "_blank");
+    });
+
+    it("offers a pre-filled mailto link when the submission throws", async () => {
+      mockExecute.mockRejectedValue(new Error("Failed to fetch"));
+      const user = userEvent.setup();
+
+      const alert = await submitFilledForm(user, "mail@acme.es");
+
+      const link = await within(alert).findByRole("link", { name: /email/i });
+      const href = link.getAttribute("href") ?? "";
+      expect(href.startsWith("mailto:hola@digitalizatenerife.es?")).toBe(true);
+      const params = new URLSearchParams(href.split("?")[1]);
+      expect(params.get("subject")).toContain("Carta Digital Premium");
+      expect(params.get("body")).toContain("Quiero más info");
+      expect(params.get("body")).toContain("mail@acme.es");
+    });
+
+    it("keeps the fallback visible and the typed data in place (no 3 s auto-dismiss)", async () => {
+      mockExecute.mockResolvedValue({ success: false });
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+
+      await submitFilledForm(user, "stay@acme.es");
+      await act(async () => {
+        vi.advanceTimersByTime(10_000);
+      });
+
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+      expect(screen.getByLabelText(/Mensaje/i)).toHaveValue("Quiero más info");
     });
   });
 });

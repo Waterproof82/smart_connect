@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **WhatsApp CTAs no longer depend on Supabase**: `useWhatsappPhone` now starts from `ORGANIZATION.telephone` (`+34 601 39 64 19`), and `app_settings.whatsapp_phone` only overrides it when it is non-empty. While the Supabase project was paused, every WhatsApp button fell back to `/#contacto` and the floating "Contactar" button next to the chatbot was hidden. Both now always open `wa.me`, also in the prerendered HTML.
 - **Contact email card no longer blank without Supabase**: it falls back to `ORGANIZATION.email` (`info@digitalizatenerife.es`) with a `mailto:` link. The unreachable "No disponible" branch and its `contactEmailError` i18n key are removed (`getAppSettings()` never rejects).
+- **Contact form offers WhatsApp and email when delivery fails**: when `notify-lead` fails (Supabase paused, network down), the error no longer disappears after 3 seconds with no way forward. It stays on screen with "Enviar por WhatsApp" and "Enviar por email" links that carry the visitor's lead already filled in, and the typed data stays in the form. Rate-limit and invalid-email errors keep the generic message.
 
 ### Changed
 
