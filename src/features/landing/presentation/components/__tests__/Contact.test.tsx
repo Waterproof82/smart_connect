@@ -285,19 +285,16 @@ describe("Contact", () => {
       expect(link).toHaveAttribute("target", "_blank");
     });
 
-    it("offers a pre-filled mailto link when the submission throws", async () => {
+    it("offers only the WhatsApp fallback (no email link) when the submission throws", async () => {
       mockExecute.mockRejectedValue(new Error("Failed to fetch"));
       const user = userEvent.setup();
 
       const alert = await submitFilledForm(user, "mail@acme.es");
 
-      const link = await within(alert).findByRole("link", { name: /email/i });
-      const href = link.getAttribute("href") ?? "";
-      expect(href.startsWith("mailto:hola@digitalizatenerife.es?")).toBe(true);
-      const params = new URLSearchParams(href.split("?")[1]);
-      expect(params.get("subject")).toContain("Carta Digital Premium");
-      expect(params.get("body")).toContain("Quiero más info");
-      expect(params.get("body")).toContain("mail@acme.es");
+      const link = await within(alert).findByRole("link", { name: /WhatsApp/i });
+      expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\//);
+      expect(within(alert).getAllByRole("link")).toHaveLength(1);
+      expect(within(alert).queryByRole("link", { name: /email/i })).toBeNull();
     });
 
     it("keeps the fallback visible and the typed data in place (no 3 s auto-dismiss)", async () => {
